@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36915.13 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "librarius_cwa", "librarius_cwa.csproj", "{EA82475E-E840-45E8-81C0-B8A918AA744E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EA82475E-E840-45E8-81C0-B8A918AA744E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EA82475E-E840-45E8-81C0-B8A918AA744E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EA82475E-E840-45E8-81C0-B8A918AA744E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EA82475E-E840-45E8-81C0-B8A918AA744E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {45FC1A26-E7F1-466C-B24A-273643182B5B}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,205 @@
+﻿<Page x:Class="librarius_cwa.Views.ReportsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{DynamicResource BackgroundBrush}">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Звіти" FontSize="22" FontWeight="Bold"
+                   Foreground="{DynamicResource TextBrush}" Margin="0,0,0,16"/>
+
+        <TabControl Grid.Row="1" Background="{DynamicResource CardBrush}"
+                    BorderThickness="0">
+
+            <!-- Вкладка 1: Прострочені -->
+            <TabItem Header="Прострочені">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0"
+                               Text="Клієнти, що не повернули книги вчасно"
+                               FontSize="14" Opacity="0.7"
+                               Foreground="{DynamicResource TextBrush}"
+                               Margin="0,0,0,12"/>
+                    <DataGrid Grid.Row="1" x:Name="OverdueGrid"
+                              AutoGenerateColumns="False" IsReadOnly="True"
+                              Background="{DynamicResource CardBrush}"
+                              RowBackground="{DynamicResource CardBrush}"
+                              AlternatingRowBackground="{DynamicResource BackgroundBrush}"
+                              BorderThickness="0" GridLinesVisibility="Horizontal"
+                              Foreground="{DynamicResource TextBrush}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Клієнт"
+                                                Binding="{Binding CustomerCard.FullName}"
+                                                Width="*"/>
+                            <DataGridTextColumn Header="Телефон"
+                                                Binding="{Binding CustomerCard.Phone}"
+                                                Width="150"/>
+                            <DataGridTextColumn Header="Книга"
+                                                Binding="{Binding Book.Name}"
+                                                Width="*"/>
+                            <DataGridTextColumn Header="Мала повернути"
+                                                Binding="{Binding ReturnDue, StringFormat=dd.MM.yyyy}"
+                                                Width="130"/>
+                            <DataGridTextColumn Header="Днів прострочено"
+                                                Binding="{Binding DaysOverdue}"
+                                                Width="130"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка 2: Неактивні -->
+            <TabItem Header="Неактивні клієнти">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal"
+                                Margin="0,0,0,12" VerticalAlignment="Center">
+                        <TextBlock Text="Не відвідували більше ніж"
+                                   Foreground="{DynamicResource TextBrush}"
+                                   VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <TextBox x:Name="TxtInactiveDays" Text="90"
+                                 Width="60" Padding="6,4"
+                                 Background="{DynamicResource BackgroundBrush}"
+                                 Foreground="{DynamicResource TextBrush}"
+                                 BorderBrush="#CCCCCC"/>
+                        <TextBlock Text="днів"
+                                   Foreground="{DynamicResource TextBrush}"
+                                   VerticalAlignment="Center" Margin="8,0,16,0"/>
+                        <Button Content="Оновити" Click="BtnRefreshInactive_Click"
+                                Style="{StaticResource PrimaryButton}"/>
+                    </StackPanel>
+
+                    <DataGrid Grid.Row="2" x:Name="InactiveGrid"
+                              AutoGenerateColumns="False" IsReadOnly="True"
+                              Background="{DynamicResource CardBrush}"
+                              RowBackground="{DynamicResource CardBrush}"
+                              AlternatingRowBackground="{DynamicResource BackgroundBrush}"
+                              BorderThickness="0" GridLinesVisibility="Horizontal"
+                              Foreground="{DynamicResource TextBrush}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ПІБ"
+                                                Binding="{Binding FullName}" Width="*"/>
+                            <DataGridTextColumn Header="Телефон"
+                                                Binding="{Binding Phone}" Width="150"/>
+                            <DataGridTextColumn Header="Email"
+                                                Binding="{Binding Email}" Width="*"/>
+                            <DataGridTextColumn Header="Останній візит"
+                                                Binding="{Binding LastVisitDisplay}"
+                                                Width="150"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка 3: Топ читачів -->
+            <TabItem Header="Топ читачів">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0"
+                               Text="Клієнти що взяли та повернули найбільше книг за останній рік"
+                               FontSize="14" Opacity="0.7"
+                               Foreground="{DynamicResource TextBrush}"
+                               Margin="0,0,0,12"/>
+                    <DataGrid Grid.Row="1" x:Name="TopReadersGrid"
+                              AutoGenerateColumns="False" IsReadOnly="True"
+                              Background="{DynamicResource CardBrush}"
+                              RowBackground="{DynamicResource CardBrush}"
+                              AlternatingRowBackground="{DynamicResource BackgroundBrush}"
+                              BorderThickness="0" GridLinesVisibility="Horizontal"
+                              Foreground="{DynamicResource TextBrush}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="#"
+                                                Binding="{Binding Rank}" Width="50"/>
+                            <DataGridTextColumn Header="ПІБ"
+                                                Binding="{Binding FullName}" Width="*"/>
+                            <DataGridTextColumn Header="Телефон"
+                                                Binding="{Binding Phone}" Width="150"/>
+                            <DataGridTextColumn Header="Книг за рік"
+                                                Binding="{Binding Count}" Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+            <!-- Вкладка 4: Загальна статистика -->
+            <TabItem Header="Статистика">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="Загальна статистика бібліотеки"
+                   FontSize="14" Opacity="0.7"
+                   Foreground="{DynamicResource TextBrush}"
+                   Margin="0,0,0,24"/>
+
+                    <WrapPanel Grid.Row="1" Orientation="Horizontal">
+
+                        <Border Background="{DynamicResource AccentBrush}" CornerRadius="12"
+                    Padding="32,24" Margin="0,0,16,16" MinWidth="200">
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock x:Name="TxtTotalBooks" Text="0"
+                               FontSize="48" FontWeight="Bold"
+                               Foreground="White" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Всього книг" FontSize="14"
+                               Foreground="White" Opacity="0.85"
+                               HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#27AE60" CornerRadius="12"
+                    Padding="32,24" Margin="0,0,16,16" MinWidth="200">
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock x:Name="TxtAvailableBooks" Text="0"
+                               FontSize="48" FontWeight="Bold"
+                               Foreground="White" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Доступних книг" FontSize="14"
+                               Foreground="White" Opacity="0.85"
+                               HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#E74C3C" CornerRadius="12"
+                    Padding="32,24" Margin="0,0,16,16" MinWidth="200">
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock x:Name="TxtIssuedBooks" Text="0"
+                               FontSize="48" FontWeight="Bold"
+                               Foreground="White" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Виданих книг" FontSize="14"
+                               Foreground="White" Opacity="0.85"
+                               HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#8E44AD" CornerRadius="12"
+                    Padding="32,24" Margin="0,0,16,16" MinWidth="200">
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock x:Name="TxtTotalCustomers" Text="0"
+                               FontSize="48" FontWeight="Bold"
+                               Foreground="White" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Клієнтів" FontSize="14"
+                               Foreground="White" Opacity="0.85"
+                               HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                    </WrapPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Page>

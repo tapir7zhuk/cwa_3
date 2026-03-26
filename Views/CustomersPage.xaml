@@ -1,0 +1,260 @@
+﻿<Page x:Class="librarius_cwa.Views.CustomersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{DynamicResource BackgroundBrush}">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+            <Button Content="Додати" Click="BtnAdd_Click"
+                    Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"/>
+            <Button Content="Редагувати" Click="BtnEdit_Click"
+                    Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"/>
+            <Button Content="Видалити" Click="BtnDelete_Click"
+                    Style="{StaticResource DangerButton}"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="340"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Ліва частина: пошук + список -->
+            <Grid Grid.Column="0" Margin="0,0,12,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBox Grid.Row="0" x:Name="TxtSearch"
+                         TextChanged="TxtSearch_TextChanged"
+                         Margin="0,0,0,8" Padding="10,8" FontSize="13"
+                         Background="{DynamicResource CardBrush}"
+                         Foreground="{DynamicResource TextBrush}"
+                         BorderBrush="#CCCCCC" BorderThickness="1">
+                    <TextBox.Style>
+                        <Style TargetType="TextBox">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="TextBox">
+                                        <Border Background="{TemplateBinding Background}"
+                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                                            <ScrollViewer x:Name="PART_ContentHost"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </TextBox.Style>
+                </TextBox>
+
+                <ListBox Grid.Row="1" x:Name="CustomersListBox"
+                         SelectionChanged="CustomersListBox_SelectionChanged"
+                         Background="{DynamicResource CardBrush}"
+                         BorderThickness="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="4,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{Binding FullName}" FontWeight="SemiBold"
+                                               FontSize="14" Foreground="{DynamicResource TextBrush}"
+                                               TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock FontSize="12" Opacity="0.7"
+                                               Foreground="{DynamicResource TextBrush}">
+                                        <TextBlock.Text>
+                                            <MultiBinding StringFormat="{}{0} | {1}">
+                                                <Binding Path="Phone" TargetNullValue="—"/>
+                                                <Binding Path="Email" TargetNullValue="—"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="Padding" Value="8,4"/>
+                            <Setter Property="BorderBrush" Value="#EEEEEE"/>
+                            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                </ListBox>
+            </Grid>
+
+            <!-- Права частина -->
+            <Border Grid.Column="1" Background="{DynamicResource CardBrush}"
+                    CornerRadius="8" Padding="16">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+
+                        <!-- Панель деталей -->
+                        <StackPanel x:Name="DetailsPanel">
+                            <TextBlock x:Name="TxtName" FontSize="16" FontWeight="Bold"
+                                       Foreground="{DynamicResource TextBrush}"
+                                       TextWrapping="Wrap" Margin="0,0,0,4"/>
+                            <Separator Margin="0,8,0,12"/>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Телефон:"
+                                           FontWeight="SemiBold" Margin="0,0,12,8"
+                                           Foreground="{DynamicResource TextBrush}"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1" x:Name="TxtPhone"
+                                           Foreground="{DynamicResource TextBrush}" Margin="0,0,0,8"/>
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Email:"
+                                           FontWeight="SemiBold" Margin="0,0,12,8"
+                                           Foreground="{DynamicResource TextBrush}"/>
+                                <TextBlock Grid.Row="1" Grid.Column="1" x:Name="TxtEmail"
+                                           Foreground="{DynamicResource TextBrush}" Margin="0,0,0,8"/>
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Реєстрація:"
+                                           FontWeight="SemiBold" Margin="0,0,12,8"
+                                           Foreground="{DynamicResource TextBrush}"/>
+                                <TextBlock Grid.Row="2" Grid.Column="1" x:Name="TxtRegistered"
+                                           Foreground="{DynamicResource TextBrush}" Margin="0,0,0,8"/>
+
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="Останній візит:"
+                                           FontWeight="SemiBold" Margin="0,0,12,8"
+                                           Foreground="{DynamicResource TextBrush}"/>
+                                <TextBlock Grid.Row="3" Grid.Column="1" x:Name="TxtLastVisit"
+                                           Foreground="{DynamicResource TextBrush}" Margin="0,0,0,8"/>
+                            </Grid>
+
+                            <Separator Margin="0,4,0,12"/>
+
+                            <!-- Книги клієнта -->
+                            <TextBlock Text="Книги на руках" FontWeight="SemiBold"
+                                       FontSize="13" Foreground="{DynamicResource TextBrush}"
+                                       Margin="0,0,0,8"/>
+                            <ItemsControl x:Name="ActiveBooksControl">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{DynamicResource BackgroundBrush}"
+                                                CornerRadius="4" Padding="8,6" Margin="0,0,0,6">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0">
+                                                    <TextBlock Text="{Binding Book.Name}"
+                                                               FontWeight="SemiBold" FontSize="12"
+                                                               Foreground="{DynamicResource TextBrush}"
+                                                               TextTrimming="CharacterEllipsis"/>
+                                                    <TextBlock FontSize="11" Opacity="0.7"
+                                                               Foreground="{DynamicResource TextBrush}">
+                                                        <TextBlock.Text>
+                                                            <MultiBinding StringFormat="до {0:dd.MM.yyyy}">
+                                                                <Binding Path="ReturnDue"/>
+                                                            </MultiBinding>
+                                                        </TextBlock.Text>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                                <Button Grid.Column="1" Content="Повернуто"
+                                                        Tag="{Binding Id}"
+                                                        Click="BtnReturn_Click"
+                                                        Style="{StaticResource PrimaryButton}"
+                                                        FontSize="11" Padding="8,4"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <!-- Кнопка видати книгу -->
+                            <Button Content="Видати книгу" Click="BtnIssue_Click"
+                                    Style="{StaticResource PrimaryButton}"
+                                    Margin="0,12,0,0" HorizontalAlignment="Left"/>
+                        </StackPanel>
+
+                        <!-- Панель форми -->
+                        <StackPanel x:Name="FormPanel" Visibility="Collapsed">
+                            <TextBlock x:Name="TxtFormTitle" FontSize="16" FontWeight="Bold"
+                                       Foreground="{DynamicResource TextBrush}" Margin="0,0,0,16"/>
+
+                            <TextBlock Text="ПІБ" Foreground="{DynamicResource TextBrush}"
+                                       Margin="0,0,0,4"/>
+                            <TextBox x:Name="FormName" Padding="8,6" Margin="0,0,0,10"
+                                     Background="{DynamicResource BackgroundBrush}"
+                                     Foreground="{DynamicResource TextBrush}"
+                                     BorderBrush="#CCCCCC"/>
+
+                            <TextBlock Text="Телефон (+380XXXXXXXXX)"
+                                       Foreground="{DynamicResource TextBrush}" Margin="0,0,0,4"/>
+                            <TextBox x:Name="FormPhone" Padding="8,6" Margin="0,0,0,10"
+                                     Background="{DynamicResource BackgroundBrush}"
+                                     Foreground="{DynamicResource TextBrush}"
+                                     BorderBrush="#CCCCCC"/>
+
+                            <TextBlock Text="Email" Foreground="{DynamicResource TextBrush}"
+                                       Margin="0,0,0,4"/>
+                            <TextBox x:Name="FormEmail" Padding="8,6" Margin="0,0,0,16"
+                                     Background="{DynamicResource BackgroundBrush}"
+                                     Foreground="{DynamicResource TextBrush}"
+                                     BorderBrush="#CCCCCC"/>
+
+                            <TextBlock x:Name="TxtFormError" Foreground="#E74C3C"
+                                       TextWrapping="Wrap" Margin="0,0,0,10"
+                                       Visibility="Collapsed"/>
+
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="Зберегти" Click="BtnSave_Click"
+                                        Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"/>
+                                <Button Content="Скасувати" Click="BtnCancel_Click"
+                                        Style="{StaticResource DangerButton}"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Панель видачі книги -->
+                        <StackPanel x:Name="IssuePanel" Visibility="Collapsed">
+                            <TextBlock Text="Видати книгу" FontSize="16" FontWeight="Bold"
+                                       Foreground="{DynamicResource TextBrush}" Margin="0,0,0,16"/>
+
+                            <TextBlock Text="Оберіть книгу"
+                                       Foreground="{DynamicResource TextBrush}" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="IssueBookCombo" Margin="0,0,0,10"
+                                      Padding="8,6" DisplayMemberPath="Name"/>
+
+                            <TextBlock Text="Дата повернення"
+                                       Foreground="{DynamicResource TextBrush}" Margin="0,0,0,4"/>
+                            <DatePicker x:Name="IssueReturnDate" Margin="0,0,0,16"/>
+
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="Видати" Click="BtnIssueSave_Click"
+                                        Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"/>
+                                <Button Content="Скасувати" Click="BtnIssueCancel_Click"
+                                        Style="{StaticResource DangerButton}"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>
